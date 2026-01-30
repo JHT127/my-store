@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "name": "Vintage Camera",
+    "description": "Classic vintage camera perfect for photography enthusiasts. Features manual controls and beautiful craftsmanship.",
+    "price": 199.99,
+    "image": "/assets/images/camera.svg"
+  },
+  {
+    "id": 2,
+    "name": "Wireless Headphones",
+    "description": "Premium wireless headphones with noise cancellation and 30-hour battery life. Crystal clear sound quality.",
+    "price": 149.99,
+    "image": "/assets/images/headphones.svg"
+  },
+  {
+    "id": 3,
+    "name": "Smart Watch",
+    "description": "Advanced smartwatch with fitness tracking, heart rate monitor, and GPS. Stay connected on the go.",
+    "price": 249.99,
+    "image": "/assets/images/smartwatch.svg"
+  },
+  {
+    "id": 4,
+    "name": "Portable Speaker",
+    "description": "Waterproof portable Bluetooth speaker with powerful sound. Perfect for outdoor adventures.",
+    "price": 89.99,
+    "image": "/assets/images/speaker.svg"
+  },
+  {
+    "id": 5,
+    "name": "USB-C Cable",
+    "description": "Durable USB-C charging and data cable. 6ft length with reinforced connectors.",
+    "price": 19.99,
+    "image": "/assets/images/usb-cable.svg"
+  },
+  {
+    "id": 6,
+    "name": "Phone Stand",
+    "description": "Adjustable phone stand compatible with all devices. Perfect for desk and tabletop use.",
+    "price": 29.99,
+    "image": "/assets/images/phone-stand.svg"
+  },
+  {
+    "id": 7,
+    "name": "Screen Protector",
+    "description": "Tempered glass screen protector with easy installation. Scratch and impact resistant.",
+    "price": 9.99,
+    "image": "/assets/images/screen-protector.svg"
+  },
+  {
+    "id": 8,
+    "name": "Laptop Stand",
+    "description": "Ergonomic aluminum laptop stand. Improves posture and cooling. Works with all laptops.",
+    "price": 39.99,
+    "image": "/assets/images/laptop-stand.svg"
+  }
+]

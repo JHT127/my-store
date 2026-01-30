@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f0f0f0"/>
+  <rect x="80" y="60" width="240" height="280" fill="none" stroke="#333" stroke-width="3" rx="10"/>
+  <rect x="90" y="70" width="220" height="260" fill="#E0E0E0" rx="8"/>
+  <line x1="100" y1="150" x2="300" y2="150" stroke="#FFF" stroke-width="2" opacity="0.7"/>
+  <line x1="100" y1="180" x2="300" y2="180" stroke="#FFF" stroke-width="2" opacity="0.7"/>
+  <line x1="100" y1="210" x2="300" y2="210" stroke="#FFF" stroke-width="2" opacity="0.7"/>
+  <line x1="100" y1="240" x2="300" y2="240" stroke="#FFF" stroke-width="2" opacity="0.7"/>
+  <text x="200" y="380" font-size="20" text-anchor="middle" fill="#333">Screen Protector</text>
+</svg>

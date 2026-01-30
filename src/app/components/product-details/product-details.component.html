@@ -1,0 +1,72 @@
+<div class="product-details-container">
+  <div class="back-button">
+    <button class="btn btn-secondary" (click)="goBack()">← Back to Products</button>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading product details...</p>
+  </div>
+
+  <div *ngIf="error && !loading" class="error-container">
+    <h3>⚠️ {{ error }}</h3>
+    <button class="btn btn-primary" (click)="goBack()">Return to Products</button>
+  </div>
+
+  <div *ngIf="product && !loading" class="product-details">
+    <div class="product-image-section">
+      <img [src]="product.image" [alt]="product.name" class="product-image-large">
+    </div>
+
+    <div class="product-info-section">
+      <h1 class="product-title">{{ product.name }}</h1>
+
+      <div class="product-price-section">
+        <span class="price-label">Price:</span>
+        <span class="price-amount">{{ product.price | currency }}</span>
+      </div>
+
+      <div class="product-description">
+        <h3>Description</h3>
+        <p>{{ product.description }}</p>
+      </div>
+
+      <div class="product-actions">
+        <div class="quantity-section">
+          <label for="quantity">Quantity:</label>
+          <div class="quantity-control">
+            <button 
+              class="quantity-btn" 
+              (click)="updateQuantity(quantity - 1)"
+              [disabled]="quantity <= 1">
+              −
+            </button>
+            <input 
+              type="number" 
+              id="quantity"
+              class="quantity-input" 
+              [value]="quantity"
+              (change)="updateQuantity($any($event.target).value)"
+              min="1">
+            <button 
+              class="quantity-btn" 
+              (click)="updateQuantity(quantity + 1)">
+              +
+            </button>
+          </div>
+        </div>
+
+        <button 
+          class="btn btn-add-to-cart"
+          (click)="addToCart()"
+          [disabled]="addingToCart">
+          {{ addingToCart ? 'Adding to Cart...' : 'Add to Cart' }}
+        </button>
+      </div>
+
+      <div class="product-meta">
+        <p><strong>Product ID:</strong> #{{ product.id }}</p>
+      </div>
+    </div>
+  </div>
+</div>

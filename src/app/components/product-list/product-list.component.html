@@ -1,0 +1,120 @@
+<!-- Product List Container -->
+<div class="product-list-container">
+  <!-- Page Header -->
+  <div class="product-list-header">
+    <h1>Our Products</h1>
+    <p class="subtitle">Discover our curated collection of quality items</p>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading products...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-container">
+    <div class="error-message">
+      <h3>⚠️ Oops, something went wrong</h3>
+      <p>{{ error }}</p>
+      <button (click)="retryLoading()" class="btn btn-primary">
+        Try Again
+      </button>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <div *ngIf="!loading && !error && products.length > 0" class="products-grid">
+    <div
+      *ngFor="let product of products; trackBy: trackByProductId"
+      class="product-card"
+    >
+      <!-- Product Image -->
+      <div class="product-image-wrapper">
+        <img
+          [src]="product.image"
+          [alt]="product.name"
+          class="product-image"
+          loading="lazy"
+        />
+        <div class="product-badge">In Stock</div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-content">
+        <!-- Product Name -->
+        <h3 class="product-name">
+          <a [routerLink]="['/product', product.id]" class="product-link">
+            {{ product.name }}
+          </a>
+        </h3>
+
+        <!-- Product Description -->
+        <p class="product-description">
+          {{ product.description | slice : 0 : 80 }}...
+        </p>
+
+        <!-- Product Price -->
+        <div class="product-price">
+          <span class="price-amount">{{ product.price | currency }}</span>
+        </div>
+
+        <!-- Quantity Selector & Add to Cart -->
+        <div class="product-actions">
+          <!-- Quantity Selector -->
+          <div class="quantity-selector">
+            <button
+              (click)="setQuantity(product.id, getQuantity(product.id) - 1)"
+              [disabled]="getQuantity(product.id) <= 1"
+              class="quantity-btn"
+              aria-label="Decrease quantity"
+            >
+              −
+            </button>
+
+            <input
+              type="number"
+              [(ngModel)]="selectedQuantities"
+              [value]="getQuantity(product.id)"
+              (change)="setQuantity(product.id, $any($event.target).valueAsNumber)"
+              min="1"
+              max="99"
+              class="quantity-input"
+              aria-label="Product quantity"
+            />
+
+            <button
+              (click)="setQuantity(product.id, getQuantity(product.id) + 1)"
+              [disabled]="getQuantity(product.id) >= 99"
+              class="quantity-btn"
+              aria-label="Increase quantity"
+            >
+              +
+            </button>
+          </div>
+
+          <!-- Add to Cart Button -->
+          <button
+            (click)="addToCart(product)"
+            [disabled]="addingToCart.has(product.id)"
+            class="btn btn-add-to-cart"
+            [class.loading]="addingToCart.has(product.id)"
+            aria-label="Add to cart"
+          >
+            <span *ngIf="!addingToCart.has(product.id)">
+              🛒 Add to Cart
+            </span>
+            <span *ngIf="addingToCart.has(product.id)">
+              Adding...
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && !error && products.length === 0" class="empty-state">
+    <p>No products available at the moment.</p>
+  </div>
+</div>

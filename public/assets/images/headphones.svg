@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f0f0f0"/>
+  <circle cx="100" cy="150" r="40" fill="#FF9800" stroke="#333" stroke-width="8"/>
+  <circle cx="300" cy="150" r="40" fill="#FF9800" stroke="#333" stroke-width="8"/>
+  <path d="M 140 150 Q 200 100 260 150" stroke="#333" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <rect x="180" y="200" width="40" height="100" fill="#333" rx="5"/>
+  <text x="200" y="380" font-size="24" text-anchor="middle" fill="#333">Headphones</text>
+</svg>
