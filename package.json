@@ -41,6 +41,9 @@
     "karma-jasmine-html-reporter": "~2.0.0",
     "typescript": "~5.9.0"
   },
+  "overrides": {
+    "jasmine-core": "5.1.2"
+  },
   "prettier": {
     "printWidth": 100,
     "singleQuote": true,
